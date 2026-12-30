@@ -7,7 +7,7 @@ const BAGS = [
   {
     id: 'maternity-bag',
     name: 'Maternity Bag',
-    price: 6000,
+    price: 3500,
     img: 'images/black-maternity-bag.jpeg',
     colors: [
       { name: 'Black', img: 'images/black-maternity-bag.jpeg', cls: 'swatch-black' },
@@ -15,8 +15,8 @@ const BAGS = [
       { name: 'Pink',  img: 'images/pink-maternity-bag.jpeg',  cls: 'swatch-pink' },
     ],
   },
-  { id: 'everyday-tote',   name: 'Everyday Tote',   price: 6000, img: 'images/tote.jpeg' },
-  { id: 'diaper-backpack', name: 'Diaper Backpack', price: 6000, img: 'images/blue-diaper.jpeg' },
+  { id: 'everyday-tote',   name: 'Everyday Tote',   price: 3500, img: 'images/tote.jpeg' },
+  { id: 'diaper-backpack', name: 'Diaper Backpack', price: 3500, img: 'images/blue-diaper.jpeg' },
 ];
 
 const CATEGORY_LABELS = {
@@ -152,6 +152,7 @@ const comboItems = combo => combo.items || (combo.itemIds || []).map(id => ({ id
 const PRODUCT_IMAGES = {
   'mothers-panty':         'images/25.cotton-maternity-panty.jpeg',
   'support-belt':          'images/27.maternity-belt.jpeg',
+  'maternity-baby-cloth-set': 'images/suti-set.jpg',
   'breast-pad-disposable': 'images/13.disposable-breast-pad.jpeg',
   'breast-pad-reusable':   'images/14.reusable-breast-pad.jpeg',
   'leeto-bottle':          'images/8.litto-bottle.jpeg',
@@ -172,7 +173,7 @@ const PRODUCT_IMAGES = {
   'care-kit-deluxe':       'images/9.carekit-box.jpeg',
   'cap-12':                'images/23.baby-cap.jpeg',
   'towel':                 'images/21.towel-with-cap.jpeg',
-  'pillow':                'images/20.pillow-pink.jpeg',
+  'pillow':                'images/baby pillow.jpeg',
   'wrapper':               'images/19.wrapper.jpeg',
   'blanket-cap':           'images/15.thick-blanket-with-cap.jpeg',
   'monthly-blanket':       'images/16.calendar-blanket.jpeg',
