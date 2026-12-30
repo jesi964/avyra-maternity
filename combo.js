@@ -166,6 +166,7 @@ const PRODUCT_IMAGES = {
   'thermos-tall':          'images/30.tall-thermos.jpeg',
   'thermos-short':         'images/3-.mini-thermos.jpeg',
   'diaper-pad':            'images/24.reusable-diaper.jpeg',
+  'foot-print-kit':        'footprint-keepsake.jpeg',
   'nappy-10':              'images/17.nappies.jpeg',
   'chaya-brush':           'images/29.chaya-brush.jpeg',
   'ear-pick':              'images/12.earpick.jpeg',
