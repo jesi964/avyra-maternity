@@ -216,7 +216,9 @@ function renderComboCards(){
       }));
     return `
       <div class="combo-preset-card">
-        <div class="combo-preset-image"><img src="${combo.image}" alt="${combo.name}"></div>
+        <button type="button" class="combo-preset-image" data-image-trigger aria-label="View larger image of ${combo.name}">
+          <img src="${combo.image}" alt="${combo.name}">
+        </button>
         <div class="combo-preset-body">
           <h3>${combo.name}</h3>
           <p class="signature-tagline">${combo.tagline}</p>
@@ -273,7 +275,9 @@ function renderBagOptions(){
       <label class="bag-option">
         <input type="radio" name="bag" value="${bag.id}" ${bag.id === selectedBagId ? 'checked' : ''}>
         <span class="bag-option-card">
-          <span class="bag-option-image"><img src="${imgSrc}" alt="${activeColor ? activeColor.name + ' ' + bag.name : bag.name}"></span>
+          <span class="bag-option-image" data-image-trigger role="button" tabindex="0" aria-label="View larger image of ${activeColor ? activeColor.name + ' ' + bag.name : bag.name}">
+            <img src="${imgSrc}" alt="${activeColor ? activeColor.name + ' ' + bag.name : bag.name}">
+          </span>
           <span class="bag-option-body">
             <h3>${bag.name}</h3>
             <span class="product-price">${fmt(bag.price)}</span>
@@ -300,9 +304,11 @@ function renderBagOptions(){
       bagColorByBag[bagId] = swatch.dataset.color;
 
       const img = option.querySelector('.bag-option-image img');
+      const imageTrigger = option.querySelector('.bag-option-image');
       const nameEl = option.querySelector('.bag-color-name');
       img.src = swatch.dataset.image;
       img.alt = `${swatch.dataset.color} ${option.querySelector('h3').textContent}`;
+      imageTrigger.setAttribute('aria-label', `View larger image of ${img.alt}`);
       if (nameEl) nameEl.textContent = swatch.dataset.color;
       option.querySelectorAll('.color-swatch').forEach(o => o.setAttribute('aria-pressed', String(o === swatch)));
     });
@@ -322,7 +328,9 @@ function renderCategories(){
         <div class="combo-item-grid">
           ${items.map(item => `
             <div class="combo-item" data-item-row="${item.id}">
-              <div class="combo-item-image"><img src="${productImg(item.id)}" alt="${item.name}" loading="lazy"></div>
+              <button type="button" class="combo-item-image" data-image-trigger aria-label="View larger image of ${item.name}">
+                <img src="${productImg(item.id)}" alt="${item.name}" loading="lazy">
+              </button>
               <div class="combo-item-info">
                 <h4>${item.name}</h4>
                 ${item.note ? `<div class="combo-item-note">${item.note}</div>` : ''}
@@ -357,6 +365,41 @@ function syncItemUI(id){
   if (valueEl) valueEl.textContent = quantities[id];
   if (rowEl) rowEl.classList.toggle('is-active', quantities[id] > 0);
 }
+
+// ---------- product image lightbox ----------
+const imageLightbox = document.getElementById('imageLightbox');
+const imageLightboxImage = document.getElementById('imageLightboxImage');
+const imageLightboxCaption = document.getElementById('imageLightboxCaption');
+
+function openImageLightbox(trigger){
+  const img = trigger.querySelector('img');
+  if (!img) return;
+  imageLightboxImage.src = img.currentSrc || img.src;
+  imageLightboxImage.alt = img.alt;
+  imageLightboxCaption.textContent = img.alt;
+  if (typeof imageLightbox.showModal === 'function') imageLightbox.showModal();
+  else imageLightbox.setAttribute('open', '');
+}
+
+document.addEventListener('click', event => {
+  const trigger = event.target.closest('[data-image-trigger]');
+  if (!trigger) return;
+  event.preventDefault();
+  openImageLightbox(trigger);
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  const trigger = event.target.closest('[data-image-trigger]');
+  if (!trigger || trigger.tagName === 'BUTTON') return;
+  event.preventDefault();
+  openImageLightbox(trigger);
+});
+
+document.getElementById('imageLightboxClose').addEventListener('click', () => imageLightbox.close());
+imageLightbox.addEventListener('click', event => {
+  if (event.target === imageLightbox) imageLightbox.close();
+});
 
 // ---------- summary bar ----------
 const bar = document.getElementById('comboBar');
