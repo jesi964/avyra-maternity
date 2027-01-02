@@ -183,6 +183,8 @@ const PRODUCT_IMAGES = {
   'baby-gloves':           'images/22.babygloves.jpeg',
   'bib-10':                'images/31.bip.jpeg',
   'socks-12':              'images/32.baby-socks.jpeg',
+  'mother-baby-cloth-set-topi': 'images/momandchildset-withtopi.jpeg',
+  'maternity-baby-cloth-set': 'images/momandchild-set.jpeg',
 };
 
 const productImg = id => PRODUCT_IMAGES[id] || `images/products/${id}.jpeg`;
